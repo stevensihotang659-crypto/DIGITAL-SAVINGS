@@ -1,0 +1,589 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    overflow-x:hidden;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:#0A0A0A;
+    color:#fff;
+
+    overflow-x:hidden;
+    width:100%;
+    min-height:100vh;
+    position:relative;
+
+}
+
+/* supaya semua elemen tidak membuat halaman melebar */
+
+body,
+.page,
+.home-box,
+.saldo-wrapper,
+.saldo-card,
+.modal-box{
+
+    max-width:100%;
+
+}
+
+/* ==========================
+BACKGROUND
+========================== */
+
+.bg-animation{
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+
+    background:
+    radial-gradient(circle at top,#161616,#090909 70%);
+
+}
+
+.blur{
+
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.35;
+
+    animation:floatBlur 18s ease-in-out infinite;
+
+}
+
+.blur1{
+
+    width:300px;
+    height:300px;
+
+    background:white;
+
+    top:-80px;
+    left:-80px;
+
+}
+
+.blur2{
+
+    width:350px;
+    height:350px;
+
+    background:#ffffff;
+
+    bottom:-120px;
+    right:-100px;
+
+    animation-delay:4s;
+
+}
+
+.blur3{
+
+    width:220px;
+    height:220px;
+
+    background:#bdbdbd;
+
+    top:45%;
+    left:40%;
+
+    animation-delay:8s;
+
+}
+
+@keyframes floatBlur{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(60px,-40px);
+    }
+
+    100%{
+        transform:translate(0,0);
+    }
+
+}
+
+/* ==========================
+PAGE
+========================== */
+
+.page{
+
+    width:100%;
+    min-height:100vh;
+
+    display:none;
+
+    animation:fade .7s ease;
+
+    padding:30px;
+
+}
+
+.page.active{
+
+    display:flex;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================
+HOME
+========================== */
+
+#home{
+
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+}
+
+.home-box{
+
+    width:100%;
+    max-width:700px;
+
+}
+
+.home-box h1{
+
+    font-size:48px;
+    line-height:1.25;
+    font-weight:700;
+
+}
+
+.home-box h1 span{
+
+    color:#fff;
+
+}
+
+.home-box p{
+
+    margin-top:22px;
+    color:#d7d7d7;
+    line-height:1.8;
+    font-size:17px;
+
+}
+
+/* ==========================
+BUTTON
+========================== */
+
+.primary-btn{
+
+    margin-top:45px;
+
+    border:none;
+    cursor:pointer;
+
+    padding:17px 45px;
+
+    border-radius:999px;
+
+    background:#fff;
+    color:#000;
+
+    font-size:16px;
+    font-weight:600;
+
+    transition:.35s;
+
+    box-shadow:
+    0 10px 35px rgba(255,255,255,.18);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.primary-btn:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+
+    0 0 20px rgba(255,255,255,.55),
+    0 12px 40px rgba(255,255,255,.18);
+
+}
+
+/* Ripple */
+
+.ripple{
+
+    position:relative;
+    overflow:hidden;
+
+}
+
+.ripple span{
+
+    position:absolute;
+    border-radius:50%;
+
+    transform:scale(0);
+
+    animation:ripple .6s linear;
+
+    background:rgba(255,255,255,.5);
+
+}
+
+@keyframes ripple{
+
+    to{
+
+        transform:scale(4);
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================
+HALAMAN SALDO
+========================== */
+
+#saldoPage{
+
+    flex-direction:column;
+
+}
+
+.topbar h2{
+
+    font-size:26px;
+    font-weight:700;
+
+}
+
+.saldo-wrapper{
+
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+}
+
+.saldo-card{
+
+    width:100%;
+    max-width:430px;
+
+    padding:40px 20px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    text-align:center;
+
+    animation:floating 4s ease-in-out infinite;
+
+}
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.saldo-title{
+
+    color:#cfcfcf;
+
+    margin-bottom:20px;
+
+}
+
+.saldo-number{
+
+    font-size:48px;
+    font-weight:800;
+
+    word-break:break-word;
+
+}
+
+/* ==========================
+MOTIVASI
+========================== */
+
+.motivasi{
+
+    margin-top:30px;
+
+    color:#d8d8d8;
+
+    text-align:center;
+
+}
+
+/* ==========================
+POPUP
+========================== */
+
+.modal{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.75);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    z-index:999;
+
+}
+
+.modal.active{
+
+    display:flex;
+
+}
+
+.modal-box{
+
+    width:100%;
+    max-width:400px;
+
+    background:rgba(22,22,22,.95);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:24px;
+
+    padding:30px;
+
+    animation:zoom .3s ease;
+
+}
+
+@keyframes zoom{
+
+    from{
+
+        transform:scale(.85);
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+        opacity:1;
+
+    }
+
+}
+
+.modal-box h2{
+
+    text-align:center;
+    margin-bottom:20px;
+
+}
+
+.modal-box input{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:none;
+
+    outline:none;
+
+    font-size:16px;
+
+    margin-bottom:20px;
+
+}
+
+.modal-button{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+.save,
+.cancel{
+
+    flex:1;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.save{
+
+    background:#fff;
+    color:#000;
+
+}
+
+.cancel{
+
+    background:#1d1d1d;
+    color:#fff;
+
+}
+
+.save:hover,
+.cancel:hover{
+
+    transform:scale(1.03);
+
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+.home-box h1{
+
+    font-size:34px;
+
+}
+
+.home-box p{
+
+    font-size:15px;
+
+}
+
+.saldo-number{
+
+    font-size:36px;
+
+}
+
+.topbar h2{
+
+    font-size:22px;
+
+}
+
+.primary-btn{
+
+    width:100%;
+
+}
+
+}
+
+@media(max-width:420px){
+
+.page{
+
+    padding:20px;
+
+}
+
+.home-box h1{
+
+    font-size:29px;
+
+}
+
+.saldo-card{
+
+    padding:32px 16px;
+
+}
+
+.saldo-number{
+
+    font-size:30px;
+
+}
+
+}
